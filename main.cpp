@@ -1,5 +1,7 @@
 #include <iomanip>
 #include "restaurant.h"
+#include "cart.cpp"
+#include "foodMenu.cpp"
 #include "cart.h"
 #include "food.h"
 
