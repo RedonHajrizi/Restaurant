@@ -1,8 +1,9 @@
-// main.cpp - Main menu (Redon)
+#include <iomanip>
 #include "restaurant.h"
+#include "cart.h"
+#include "food.h"
 
 int main() {
-    Cart cart;
     int choice;
 
     do {
@@ -15,9 +16,14 @@ int main() {
         choice = readNumber();
 
         switch (choice) {
-            case 1: showFoodMenu(cart); break;
-            case 2: shoppingCartMenu(cart); break;
-            case 3: checkout(cart); break;
+            case 1:
+                std::cout << std::fixed << std::setprecision(2) << "\n";
+                for (int i = 0; i < ITEMS; i++) {
+                    std::cout << i + 1 << ". " << NAMES[i] << " - " << PRICES[i] << " EUR\n";
+                }
+                break;
+            case 2: showCart(); break;
+            case 3: std::cout << "Pagesa nuk eshte ende e disponueshme.\n"; break;
             case 0: std::cout << "Faleminderit, mirupafshim!\n"; break;
             default: std::cout << "Zgjedhje e pavlefshme.\n";
         }
